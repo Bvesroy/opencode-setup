@@ -65,8 +65,8 @@ jobs:
           if grep -q '__CONFIG_DIR__\|__AGENTS_DIR__\|__HOME__' "$TMPHOME/.config/opencode/opencode.jsonc"; then
             echo 'unreplaced token in installed config'; exit 1
           fi
-          if grep -q '"apiKey": "' "$TMPHOME/.config/opencode/opencode.jsonc"; then
-            echo 'literal apiKey in installed config'; exit 1
+          if grep '"apiKey": "' "$TMPHOME/.config/opencode/opencode.jsonc" | grep -v '{env:' | grep -q .; then
+            echo 'literal (non-env) apiKey in installed config'; exit 1
           fi
           echo "installed OK under $TMPHOME"
 
