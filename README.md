@@ -45,6 +45,18 @@ opencode
 
 Installer flags: `--dry-run` (print, write nothing), `--skip-opencode` (don't install the `opencode` binary), `--yes` (never prompt). PowerShell: `-DryRun -SkipOpencode -Yes`.
 
+## Usage
+
+Day to day nothing changes versus a hand-built setup:
+
+```bash
+opencode                  # start the TUI with the installed config
+opencode auth login       # add/refresh provider logins (OAuth where supported)
+opencode models           # sanity check: your providers/models should list
+```
+
+Adding a key later: edit `~/.config/opencode/.env`, re-export it in your shell (see `ENV-SETUP.txt`), restart `opencode`. Updating the whole setup is just re-running the install command from the top of this README — overwritten files are backed up first, and your filled `.env` is preserved.
+
 ## What gets installed where
 
 | Payload | Target |

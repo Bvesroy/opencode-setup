@@ -12,6 +12,7 @@ This repo is a personal OpenCode setup packaged for one-command reinstall. The r
 ## Test before pushing
 
 ```bash
+bash tests/smoke.sh   # payload check + syntax + temp-home install test
 python3 tools/check-payload.py
 node --check bin/opencode-setup.js
 bash -n install.sh
