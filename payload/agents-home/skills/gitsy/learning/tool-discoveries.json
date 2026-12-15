@@ -1,0 +1,126 @@
+{
+  "schema_version": "1.0.0",
+  "updated_at": "2026-12-14T19:15:00Z",
+  "tools": [
+    {
+      "id": "gitleaks",
+      "name": "Gitleaks",
+      "official_repo": "https://github.com/gitleaks/gitleaks",
+      "license": "MIT",
+      "purpose": "Fast regex and entropy-based secret detection across git working trees and commit history.",
+      "category": "secret-scanning",
+      "maintenance_status": "active",
+      "security_notes": "Runs locally offline; no source or commits leave the machine. Binary distribution should be checksum-verified.",
+      "integration_status": "recommended-optional",
+      "reason": "Complements Gitsy's stdlib secret_scan.py with broad community-maintained provider rules when installed locally."
+    },
+    {
+      "id": "trufflehog",
+      "name": "TruffleHog",
+      "official_repo": "https://github.com/trufflesecurity/trufflehog",
+      "license": "AGPL-3.0",
+      "purpose": "Deep secret scanning across git history with optional live credential verification against provider APIs.",
+      "category": "secret-scanning",
+      "maintenance_status": "active",
+      "security_notes": "Live verification (--verify) makes outbound network calls to provider endpoints; use offline/no-verification mode by default unless authorized.",
+      "integration_status": "recommended-optional",
+      "reason": "Useful for deep history audits when high-confidence verification is needed; AGPL-3.0 license and network behavior prevent bundling."
+    },
+    {
+      "id": "osv-scanner",
+      "name": "OSV-Scanner",
+      "official_repo": "https://github.com/google/osv-scanner",
+      "license": "Apache-2.0",
+      "purpose": "Vulnerability scanner matching project lockfiles and SBOMs against the Open Source Vulnerabilities (OSV) database.",
+      "category": "vulnerability-scanning",
+      "maintenance_status": "active",
+      "security_notes": "Queries the public OSV API with package names/versions (not source code). Supports offline database mode for air-gapped audits.",
+      "integration_status": "recommended-optional",
+      "reason": "Strong companion for pre-release dependency hygiene in CI workflows without requiring proprietary scanners."
+    },
+    {
+      "id": "ruff",
+      "name": "Ruff",
+      "official_repo": "https://github.com/astral-sh/ruff",
+      "license": "MIT",
+      "purpose": "High-speed Python linter and formatter replacing flake8, isort, and black.",
+      "category": "linting",
+      "maintenance_status": "active",
+      "security_notes": "Runs locally offline with deterministic AST rules; safe to invoke in sandboxed pre-commit and CI checks.",
+      "integration_status": "recommended-optional",
+      "reason": "Ideal default linter/formatter for Python repositories discovered during Phase A and CI generation."
+    },
+    {
+      "id": "actionlint",
+      "name": "actionlint",
+      "official_repo": "https://github.com/rhysd/actionlint",
+      "license": "MIT",
+      "purpose": "Static checker for GitHub Actions workflow YAML files, expressions, and runner/shellcheck integration.",
+      "category": "ci-validation",
+      "maintenance_status": "active",
+      "security_notes": "Runs locally offline; catches unquoted expression injections and invalid workflow syntax before pushing.",
+      "integration_status": "recommended-optional",
+      "reason": "Directly prevents broken or insecure GitHub Actions workflows generated or modified during repository engineering."
+    },
+    {
+      "id": "lychee",
+      "name": "lychee",
+      "official_repo": "https://github.com/lycheeverse/lychee",
+      "license": "Apache-2.0 OR MIT",
+      "purpose": "Fast asynchronous link checker for Markdown, HTML, and local file references.",
+      "category": "link-checking",
+      "maintenance_status": "active",
+      "security_notes": "Supports --offline mode for local relative links; online mode makes HTTP HEAD/GET requests to external URLs.",
+      "integration_status": "recommended-optional",
+      "reason": "Complements Gitsy's internal link_check.py when external URL reachability verification is desired."
+    },
+    {
+      "id": "vhs",
+      "name": "VHS",
+      "official_repo": "https://github.com/charmbracelet/vhs",
+      "license": "MIT",
+      "purpose": "Declarative terminal recorder that turns .tape scripts into reproducible GIF, MP4, or WebM CLI demos.",
+      "category": "visual-capture",
+      "maintenance_status": "active",
+      "security_notes": "Executes commands in a real PTY; never record commands that print secrets or local environment variables.",
+      "integration_status": "recommended-optional",
+      "reason": "Produces authentic, reproducible CLI terminal captures for CLI and dev-tool READMEs without manual screen recording."
+    },
+    {
+      "id": "playwright",
+      "name": "Playwright",
+      "official_repo": "https://github.com/microsoft/playwright",
+      "license": "Apache-2.0",
+      "purpose": "Cross-browser automation for capturing real, deterministic screenshots of running web applications.",
+      "category": "visual-capture",
+      "maintenance_status": "active",
+      "security_notes": "Run against local dev/preview servers with test fixtures only; avoid capturing authenticated production sessions.",
+      "integration_status": "recommended-optional",
+      "reason": "Enables real browser screenshot capture for web-app projects during Phase D/visual generation."
+    },
+    {
+      "id": "syft",
+      "name": "Syft",
+      "official_repo": "https://github.com/anchore/syft",
+      "license": "Apache-2.0",
+      "purpose": "CLI tool and library for generating Software Bill of Materials (SBOM) in SPDX and CycloneDX formats.",
+      "category": "sbom",
+      "maintenance_status": "active",
+      "security_notes": "Inspects local filesystems, archives, and container images offline without uploading artifacts.",
+      "integration_status": "evaluated-deferred",
+      "reason": "Valuable for release provenance alongside SHA-256 checksums; deferred from core stdlib scripts to keep Gitsy zero-dependency."
+    },
+    {
+      "id": "markdownlint-cli2",
+      "name": "markdownlint-cli2",
+      "official_repo": "https://github.com/DavidAnson/markdownlint-cli2",
+      "license": "MIT",
+      "purpose": "Fast, configurable Markdown style and structure linter for documentation consistency.",
+      "category": "linting",
+      "maintenance_status": "active",
+      "security_notes": "Runs locally offline on documentation files; requires Node.js runtime.",
+      "integration_status": "evaluated-deferred",
+      "reason": "Useful for strict Markdown formatting in CI, though Gitsy's stdlib scripts already validate links and presentation rules without Node.js."
+    }
+  ]
+}

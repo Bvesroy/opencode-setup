@@ -1,0 +1,60 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://gitsy.dev/schemas/lessons.schema.json",
+  "title": "Gitsy Lessons Learned",
+  "description": "Structured schema for sanitized lessons learned at Level 1 (project-local) or Level 2 (global).",
+  "type": "object",
+  "required": ["schema_version", "lessons"],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+    },
+    "lessons": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "lesson_id",
+          "date",
+          "scope",
+          "category",
+          "severity",
+          "summary",
+          "root_cause",
+          "actionable_rule",
+          "sanitized"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "lesson_id": { "type": "string", "minLength": 1 },
+          "date": { "type": "string", "format": "date" },
+          "scope": { "type": "string", "enum": ["project-local", "global"] },
+          "category": {
+            "type": "string",
+            "enum": [
+              "security",
+              "documentation",
+              "visuals",
+              "release",
+              "ci",
+              "workflow",
+              "privacy",
+              "discoverability"
+            ]
+          },
+          "severity": {
+            "type": "string",
+            "enum": ["info", "low", "medium", "high", "critical"]
+          },
+          "summary": { "type": "string", "minLength": 1 },
+          "root_cause": { "type": "string", "minLength": 1 },
+          "actionable_rule": { "type": "string", "minLength": 1 },
+          "evidence": { "type": "string" },
+          "sanitized": { "type": "boolean" }
+        }
+      }
+    }
+  }
+}

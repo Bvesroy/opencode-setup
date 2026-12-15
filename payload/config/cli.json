@@ -1,0 +1,27 @@
+{
+  "$schema": "https://opencode.ai/v2/cli.json",
+  "keybinds": {
+    "session.new": "<leader>n,ctrl+n",
+    "model.cycle_favorite": "super+.",
+    "model.cycle_favorite_reverse": "super+shift+."
+  },
+  "diffs": {
+    "wrap": "word"
+  },
+  "session": {
+    "sidebar": "auto",
+    "scrollbar": false,
+    "thinking": "hide",
+    "verbosity": "high"
+  },
+  "tabs": {
+    "mode": "on"
+  },
+  "animations": true,
+  "plugins": [
+    {
+      "package": "opencode-bubble-tabs",
+      "options": { "on": ["done", "ask"] }
+    }
+  ]
+}

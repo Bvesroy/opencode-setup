@@ -1,0 +1,21 @@
+# Gemini CLI Custom Slash Command Adapter for GITSY
+# Install location: ~/.gemini/commands/gitsy.toml or <project>/.gemini/commands/gitsy.toml
+# Invoke via: /gitsy <project-location>
+
+description = "Prepare, audit, document, brand, and publish a local software project to GitHub."
+
+prompt = """
+You are executing the GITSY / Gitto Universal GitHub Publishing Agent Skill (`/gitsy`).
+
+Target project argument provided by user: `{{args}}` (if empty, default to `.`; bare project names resolve under `__HOME__/Library/CloudStorage/GoogleDrive-YOUR_EMAIL/My Drive/Projects`).
+
+Locate the skill root directory (`~/.gemini/skills/gitsy`, `~/.gemini/skills/gitto`, `~/.agents/skills/gitsy`, or `.agents/skills/gitsy`) and read `SKILL.md` for full safety boundaries and truthfulness rules.
+
+Route all commands through `python3 -B scripts/run.py gitto_cli.py ...` (with `$SKILL_ROOT/scripts/run.py`):
+1. Check status & tools: `python3 -B "$SKILL_ROOT/scripts/run.py" gitto_cli.py status --project "{{args}}"`
+2. Run discovery, secret/hygiene audit, and G1-G20 gate: `python3 -B "$SKILL_ROOT/scripts/run.py" gitto_cli.py audit --project "{{args}}"`
+3. Execute orchestration pipeline: `python3 -B "$SKILL_ROOT/scripts/run.py" gitto_cli.py run --project "{{args}}"`
+4. Verify publication readiness: `python3 -B "$SKILL_ROOT/scripts/run.py" gitto_cli.py verify --project "{{args}}"`
+
+Never upload secrets (G1 blockers) or unverified claims. Output the structured Final User Report.
+"""

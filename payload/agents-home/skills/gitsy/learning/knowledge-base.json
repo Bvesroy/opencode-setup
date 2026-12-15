@@ -1,0 +1,344 @@
+{
+  "schema_version": "1.0.0",
+  "updated_at": "2026-12-14T19:15:00Z",
+  "project_types": {
+    "cli": {
+      "display_name": "Command-Line Interface (CLI)",
+      "primary_reader": "Developer evaluating installation speed, flags, and piping ergonomics",
+      "hero_requirements": [
+        "One-sentence summary of what the command takes in and produces",
+        "Copy-pasteable install command verified against package manager or release binary",
+        "Minimal 3-line real command invocation and actual stdout snippet"
+      ],
+      "required_sections": [
+        "Installation",
+        "Quick Start",
+        "Command Reference / Flags",
+        "Configuration & Exit Codes",
+        "Limitations"
+      ],
+      "recommended_visuals": [
+        "Real terminal recording (GIF/SVG via VHS or captured output)",
+        "CLI architecture or pipeline SVG card"
+      ],
+      "verification_checks": [
+        "Run --help and --version and match documented flags",
+        "Execute quick-start example against local build",
+        "Verify exit codes and stdin/stdout behavior"
+      ],
+      "anti_patterns": [
+        "Mocked terminal screenshots with fabricated output",
+        "Documenting unimplemented subcommands or flags",
+        "Hiding required runtime dependencies or OS constraints"
+      ],
+      "confidence": "verified"
+    },
+    "web-app": {
+      "display_name": "Web Application",
+      "primary_reader": "End user or self-hoster checking live UI, env vars, and deployment steps",
+      "hero_requirements": [
+        "Plain-language statement of what the app does and who uses it",
+        "Real screenshot of the running UI at desktop/mobile viewport",
+        "Local run command and verified port/URL"
+      ],
+      "required_sections": [
+        "Features",
+        "Screenshots",
+        "Local Setup",
+        "Environment Variables",
+        "Deployment & Limitations"
+      ],
+      "recommended_visuals": [
+        "Real browser screenshot of primary workflow",
+        "System architecture SVG diagram (frontend, API, storage)"
+      ],
+      "verification_checks": [
+        "Start dev/prod server locally and confirm HTTP 200",
+        "Cross-check documented env vars against .env.example or config parser",
+        "Verify all relative image paths resolve in repository"
+      ],
+      "anti_patterns": [
+        "Figma mockups presented as working product screenshots",
+        "Omission of required database or third-party API keys",
+        "Broken localhost links or unverified live demo URLs"
+      ],
+      "confidence": "verified"
+    },
+    "desktop-app": {
+      "display_name": "Desktop Application",
+      "primary_reader": "End user checking OS compatibility, permissions, and native UI",
+      "hero_requirements": [
+        "Supported OS versions and architectures explicitly stated",
+        "Real native window capture showing actual app state",
+        "Download/build instructions with checksum verification"
+      ],
+      "required_sections": [
+        "Supported Platforms",
+        "Screenshots",
+        "Installation & Checksums",
+        "Building from Source",
+        "Permissions & Known Limitations"
+      ],
+      "recommended_visuals": [
+        "Native OS window capture (light/dark if supported)",
+        "App module/IPC architecture SVG diagram"
+      ],
+      "verification_checks": [
+        "Build release/debug binary on target OS or verify build script",
+        "Confirm signing/notarization status honestly",
+        "Verify SHA-256 checksums for any attached release artifacts"
+      ],
+      "anti_patterns": [
+        "Claiming cross-platform support when only one OS was built/tested",
+        "Omitting Gatekeeper/SmartScreen unsigned binary warnings",
+        "Fake OS window frames around static mockups"
+      ],
+      "confidence": "verified"
+    },
+    "ai-agent": {
+      "display_name": "AI Agent / Agentic System",
+      "primary_reader": "Engineer evaluating tool boundaries, safety guardrails, model requirements, and determinism",
+      "hero_requirements": [
+        "Clear statement of what the agent automates and its human-in-the-loop boundaries",
+        "Supported LLM providers/runtimes and required API keys",
+        "Traceable workflow diagram showing tools, state, and approval gates"
+      ],
+      "required_sections": [
+        "Capabilities & Scope",
+        "Architecture & Tool Boundaries",
+        "Setup & Model Configuration",
+        "Safety & Authorization Gates",
+        "Failure Modes & Limitations"
+      ],
+      "recommended_visuals": [
+        "Agent loop and tool-boundary SVG architecture card",
+        "Captured real run log or terminal trace"
+      ],
+      "verification_checks": [
+        "Inspect tool definitions and permission checks in source",
+        "Verify prompt/config schema matches documented flags",
+        "Confirm no hardcoded API keys or live endpoints in examples"
+      ],
+      "anti_patterns": [
+        "Autonomous claims without documenting approval/safety boundaries",
+        "Vague 'AGI' or 'fully autonomous' marketing prose",
+        "Unverified benchmark percentages"
+      ],
+      "confidence": "verified"
+    },
+    "ml": {
+      "display_name": "Machine Learning / Model Pipeline",
+      "primary_reader": "ML engineer or researcher checking hardware requirements, data format, and reproducibility",
+      "hero_requirements": [
+        "Model/pipeline purpose, input/output modalities, and hardware requirements (CPU/GPU/VRAM)",
+        "Exact Python/CUDA/framework versions inspected from lockfiles",
+        "Reproducible inference or training command"
+      ],
+      "required_sections": [
+        "Model / Pipeline Overview",
+        "Hardware & Environment Requirements",
+        "Data Format & Preprocessing",
+        "Training & Evaluation",
+        "Inference & Limitations"
+      ],
+      "recommended_visuals": [
+        "Pipeline data-flow SVG diagram (ingest -> train -> eval -> infer)",
+        "Verified evaluation output snippet or plot generated by repo code"
+      ],
+      "verification_checks": [
+        "Verify dataset/weight download URLs or license terms",
+        "Check requirements.txt/pyproject.toml for pinned versions",
+        "Only report metrics directly present in repo evaluation logs or code"
+      ],
+      "anti_patterns": [
+        "Inventing accuracy/F1 numbers not backed by repo logs",
+        "Omitting GPU VRAM or weight license restrictions",
+        "Committing multi-megabyte model weights directly into git history"
+      ],
+      "confidence": "verified"
+    },
+    "robotics": {
+      "display_name": "Robotics & Embedded Control",
+      "primary_reader": "Robotics engineer checking middleware (ROS2/PX4), hardware targets, simulation support, and safety",
+      "hero_requirements": [
+        "Supported robot platforms, sensors, or simulators (Gazebo/Isaac/MuJoCo)",
+        "Middleware version (e.g., ROS 2 Humble/Jazzy) and real-time constraints",
+        "Simulation quick-start before physical hardware instructions"
+      ],
+      "required_sections": [
+        "Supported Hardware & Simulators",
+        "System Architecture & Topics/Nodes",
+        "Simulation Setup",
+        "Hardware Deployment",
+        "Safety Warnings & Limitations"
+      ],
+      "recommended_visuals": [
+        "Node/topic/control-loop SVG architecture diagram",
+        "Real simulation viewport capture or RViz screenshot"
+      ],
+      "verification_checks": [
+        "Inspect launch files, URDF/SDF paths, and topic names",
+        "Verify build system (colcon/CMake/PlatformIO) commands",
+        "Ensure safety/e-stop caveats are explicit for physical actuators"
+      ],
+      "anti_patterns": [
+        "Hardware-only instructions without simulation verification notes",
+        "Undocumented frame conventions (ENU vs NED) or coordinate units",
+        "Missing safety disclaimers for motor/actuator control"
+      ],
+      "confidence": "verified"
+    },
+    "api-sdk": {
+      "display_name": "API Client / SDK",
+      "primary_reader": "Application developer checking auth setup, typed signatures, error handling, and rate limits",
+      "hero_requirements": [
+        "Target service/protocol and language runtime versions",
+        "Package registry install snippet matching package manifest",
+        "Minimal authenticated request-response code example verified against source"
+      ],
+      "required_sections": [
+        "Installation",
+        "Authentication",
+        "Quick Start",
+        "Error Handling & Retries",
+        "API Coverage & Limitations"
+      ],
+      "recommended_visuals": [
+        "Request lifecycle / auth flow SVG diagram"
+      ],
+      "verification_checks": [
+        "Verify exported class/function names and signatures in source",
+        "Run unit/contract tests and report pass/fail count",
+        "Ensure example snippets use placeholder tokens, never live keys"
+      ],
+      "anti_patterns": [
+        "Outdated method signatures that no longer exist in source",
+        "Claiming 100% API coverage when only a subset of endpoints is implemented",
+        "Hardcoding real-looking API key prefixes in examples"
+      ],
+      "confidence": "verified"
+    },
+    "library": {
+      "display_name": "Reusable Library / Package",
+      "primary_reader": "Developer checking API ergonomics, zero/minimal dependencies, types, and test coverage",
+      "hero_requirements": [
+        "Concise problem statement and why this library exists",
+        "Package install command matching manifest",
+        "Small, idiomatic usage example calling actual exported symbols"
+      ],
+      "required_sections": [
+        "Installation",
+        "Usage",
+        "API Reference",
+        "Development & Testing",
+        "License & Compatibility"
+      ],
+      "recommended_visuals": [
+        "Module dependency or data-transformation SVG card"
+      ],
+      "verification_checks": [
+        "Run full test suite and typechecker/linter",
+        "Verify exported symbols in entry point match README examples",
+        "Confirm semantic versioning and license file alignment"
+      ],
+      "anti_patterns": [
+        "Wall-of-text prose before showing a single code block",
+        "Badges for CI or coverage that do not exist",
+        "Examples importing internal private modules"
+      ],
+      "confidence": "verified"
+    },
+    "infra": {
+      "display_name": "Infrastructure / IaC / DevOps",
+      "primary_reader": "Platform engineer checking blast radius, state management, IAM permissions, and rollback",
+      "hero_requirements": [
+        "Target cloud/platform providers and IaC tool versions (Terraform/OpenTofu/Helm/K8s)",
+        "Least-privilege permissions required to apply",
+        "Dry-run / plan command before any apply command"
+      ],
+      "required_sections": [
+        "Architecture & Resources Created",
+        "Prerequisites & Permissions",
+        "Inputs & Outputs",
+        "Dry-Run / Plan & Apply",
+        "Cleanup & Security Considerations"
+      ],
+      "recommended_visuals": [
+        "Topology / network boundary SVG diagram"
+      ],
+      "verification_checks": [
+        "Validate templates/manifests (terraform validate, helm lint, actionlint)",
+        "Scan for hardcoded account IDs, IPs, or state bucket secrets",
+        "Verify destroy/teardown instructions"
+      ],
+      "anti_patterns": [
+        "Wildcard IAM policies without warning",
+        "Apply commands without prior plan/diff step",
+        "Hardcoded internal domains or private CIDRs"
+      ],
+      "confidence": "verified"
+    },
+    "research": {
+      "display_name": "Research Prototype / Paper Artifact",
+      "primary_reader": "Researcher checking reproduction steps, random seeds, environment pinning, and citation",
+      "hero_requirements": [
+        "Research question or method summary in plain technical language",
+        "Exact environment lockfile / container setup",
+        "Honest scope statement (prototype vs production)"
+      ],
+      "required_sections": [
+        "Overview",
+        "Environment Setup",
+        "Reproducing Experiments",
+        "Repository Structure",
+        "Citation & Limitations"
+      ],
+      "recommended_visuals": [
+        "Method pipeline SVG diagram",
+        "Reproduced figure or verified table from artifact runs"
+      ],
+      "verification_checks": [
+        "Verify script entry points and config paths exist",
+        "Confirm BibTeX/CITATION.cff metadata matches repo",
+        "State explicitly which experiments were or were not re-run"
+      ],
+      "anti_patterns": [
+        "Presenting research code as production-ready software",
+        "Missing random seed or dataset preprocessing steps",
+        "Broken links to external data artifacts"
+      ],
+      "confidence": "verified"
+    },
+    "dev-tool": {
+      "display_name": "Developer Tooling / Editor / Build Plugin",
+      "primary_reader": "Developer checking workflow integration, performance impact, and configuration overhead",
+      "hero_requirements": [
+        "Exact problem in the developer workflow this tool solves",
+        "Supported editors, build tools, or CI environments",
+        "Minimal config snippet to enable in an existing project"
+      ],
+      "required_sections": [
+        "Why & When to Use",
+        "Installation & Integration",
+        "Configuration",
+        "Troubleshooting",
+        "Limitations"
+      ],
+      "recommended_visuals": [
+        "Before/after workflow or real tool output capture",
+        "Plugin/hook lifecycle SVG card"
+      ],
+      "verification_checks": [
+        "Run tool against a sample project or its own test suite",
+        "Verify documented config keys against schema or parser",
+        "Check compatibility matrix against manifest/CI"
+      ],
+      "anti_patterns": [
+        "Outdated config format examples",
+        "Claiming zero-config when mandatory setup steps exist",
+        "Unverified IDE/editor version claims"
+      ],
+      "confidence": "verified"
+    }
+  }
+}

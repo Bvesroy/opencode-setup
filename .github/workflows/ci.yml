@@ -1,0 +1,99 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  payload:
+    name: Payload + installer (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Static payload checks (POSIX shells)
+        if: runner.os != 'Windows'
+        run: |
+          python3 tools/check-payload.py
+          node --check bin/opencode-setup.js
+          bash -n install.sh
+          python3 -c "import json; json.load(open('payload/config/opencode.jsonc')); json.load(open('payload/config/opencode.json')); print('configs parse')"
+
+      - name: Static payload checks (Windows)
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          python tools/check-payload.py
+          node --check bin/opencode-setup.js
+          $tokens = $null; $errors = $null
+          [System.Management.Automation.Language.Parser]::ParseFile((Resolve-Path install.ps1), [ref]$tokens, [ref]$errors) | Out-Null
+          if ($errors.Count -gt 0) { $errors | ForEach-Object { Write-Host $_.Message }; exit 1 }
+          Write-Host 'install.ps1 parses'
+
+      - name: Installer dry run (POSIX)
+        if: runner.os != 'Windows'
+        run: |
+          TMPHOME="$(mktemp -d)"
+          node bin/opencode-setup.js --dry-run --skip-opencode --yes \
+            --home "$TMPHOME" \
+            --config-dir "$TMPHOME/.config/opencode" \
+            --agents-dir "$TMPHOME/.agents" \
+            --opencode-home "$TMPHOME/.opencode"
+          test -z "$(find "$TMPHOME" -type f | head -1)" || { echo 'dry run wrote files'; exit 1; }
+
+      - name: Installer real install into temp home (POSIX)
+        if: runner.os != 'Windows'
+        run: |
+          TMPHOME="$(mktemp -d)"
+          node bin/opencode-setup.js --skip-opencode --yes \
+            --home "$TMPHOME" \
+            --config-dir "$TMPHOME/.config/opencode" \
+            --agents-dir "$TMPHOME/.agents" \
+            --opencode-home "$TMPHOME/.opencode"
+          test -f "$TMPHOME/.config/opencode/opencode.jsonc"
+          test -f "$TMPHOME/.config/opencode/.env"
+          test -f "$TMPHOME/.agents/skills/gitto/SKILL.md"
+          test -f "$TMPHOME/.opencode/commands/gitto.md"
+          if grep -q '__CONFIG_DIR__\|__AGENTS_DIR__\|__HOME__' "$TMPHOME/.config/opencode/opencode.jsonc"; then
+            echo 'unreplaced token in installed config'; exit 1
+          fi
+          if grep -q '"apiKey": "' "$TMPHOME/.config/opencode/opencode.jsonc"; then
+            echo 'literal apiKey in installed config'; exit 1
+          fi
+          echo "installed OK under $TMPHOME"
+
+      - name: Installer real install into temp home (Windows)
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          $tmp = Join-Path $env:RUNNER_TEMP 'oc-home'
+          node bin/opencode-setup.js --skip-opencode --yes `
+            --home $tmp `
+            --config-dir (Join-Path $tmp '.config\opencode') `
+            --agents-dir (Join-Path $tmp '.agents') `
+            --opencode-home (Join-Path $tmp '.opencode')
+          if (-not (Test-Path (Join-Path $tmp '.config\opencode\opencode.jsonc'))) { throw 'config missing after install' }
+          if (-not (Test-Path (Join-Path $tmp '.agents\skills\gitto\SKILL.md'))) { throw 'skills missing after install' }
+          $cfg = Get-Content -Raw (Join-Path $tmp '.config\opencode\opencode.jsonc')
+          if ($cfg -match '__CONFIG_DIR__') { throw 'unreplaced token in installed config' }
+          Write-Host 'installed OK'
+
+      - name: bash fallback install (ubuntu only)
+        if: runner.os == 'Linux'
+        run: |
+          TMPHOME="$(mktemp -d)"
+          env -i HOME="$TMPHOME" PATH=/usr/bin:/bin TERM=dumb bash install.sh --skip-opencode --yes
+          test -f "$TMPHOME/.config/opencode/opencode.jsonc"
+          test -f "$TMPHOME/.agents/skills/gitto/SKILL.md"
+          if grep -q '__CONFIG_DIR__' "$TMPHOME/.config/opencode/opencode.jsonc"; then
+            echo 'fallback left token'; exit 1
+          fi
+          echo 'fallback OK'

@@ -1,0 +1,36 @@
+{
+  "name": "opencode-setup",
+  "version": "1.0.0",
+  "description": "One-command installer for a complete OpenCode v2 setup (config, agents, commands, plugins, skills library) on macOS, Linux, Windows and Termux.",
+  "license": "MIT",
+  "type": "commonjs",
+  "bin": {
+    "opencode-setup": "bin/opencode-setup.js"
+  },
+  "files": [
+    "bin/",
+    "payload/",
+    "install.sh",
+    "install.ps1",
+    "install.cmd",
+    ".env.example"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "test": "node --check bin/opencode-setup.js && python3 tools/check-payload.py"
+  },
+  "keywords": [
+    "opencode",
+    "ai",
+    "coding-agent",
+    "installer",
+    "dotfiles",
+    "termux"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Bvesroy/opencode-setup.git"
+  }
+}

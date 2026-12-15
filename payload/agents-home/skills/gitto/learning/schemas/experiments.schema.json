@@ -1,0 +1,89 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://gitsy.dev/schemas/experiments.schema.json",
+  "title": "Gitsy Experiments Registry",
+  "description": "Tracks falsifiable presentation, workflow, and documentation experiments with confounder and causation controls.",
+  "type": "object",
+  "required": ["schema_version", "experiments"],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+    },
+    "experiments": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "experiment_id",
+          "title",
+          "hypothesis",
+          "target_type",
+          "status",
+          "started_at",
+          "metric_watched",
+          "confounders_checked",
+          "causation_confidence"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "experiment_id": { "type": "string", "minLength": 1 },
+          "title": { "type": "string", "minLength": 1 },
+          "hypothesis": { "type": "string", "minLength": 1 },
+          "target_type": {
+            "type": "string",
+            "enum": [
+              "readme",
+              "visuals",
+              "ci",
+              "release",
+              "discoverability",
+              "security",
+              "workflow"
+            ]
+          },
+          "project_type_scope": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "cli",
+                "web-app",
+                "desktop-app",
+                "ai-agent",
+                "ml",
+                "robotics",
+                "api-sdk",
+                "library",
+                "infra",
+                "research",
+                "dev-tool",
+                "all"
+              ]
+            },
+            "uniqueItems": true
+          },
+          "status": {
+            "type": "string",
+            "enum": ["proposed", "running", "completed", "inconclusive", "abandoned"]
+          },
+          "started_at": { "type": "string", "format": "date-time" },
+          "ended_at": { "type": ["string", "null"], "format": "date-time" },
+          "metric_watched": { "type": "string", "minLength": 1 },
+          "baseline_value": { "type": ["number", "string", "null"] },
+          "observed_value": { "type": ["number", "string", "null"] },
+          "confounders_checked": {
+            "type": "array",
+            "items": { "type": "string", "minLength": 1 }
+          },
+          "causation_confidence": {
+            "type": "string",
+            "enum": ["none", "low", "medium", "high"]
+          },
+          "verdict": { "type": "string" }
+        }
+      }
+    }
+  }
+}

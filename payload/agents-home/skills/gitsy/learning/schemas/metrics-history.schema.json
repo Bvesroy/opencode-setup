@@ -1,0 +1,46 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://gitsy.dev/schemas/metrics-history.schema.json",
+  "title": "Gitsy Metrics History",
+  "description": "Level 1 time-series repository health and engagement snapshots with mandatory confounder tracking.",
+  "type": "object",
+  "required": ["schema_version", "snapshots"],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+    },
+    "snapshots": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "captured_at",
+          "stars",
+          "forks",
+          "open_issues",
+          "confounders"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "captured_at": { "type": "string", "format": "date-time" },
+          "stars": { "type": "integer", "minimum": 0 },
+          "forks": { "type": "integer", "minimum": 0 },
+          "watchers": { "type": "integer", "minimum": 0 },
+          "open_issues": { "type": "integer", "minimum": 0 },
+          "clones_14d": { "type": ["integer", "null"], "minimum": 0 },
+          "views_14d": { "type": ["integer", "null"], "minimum": 0 },
+          "unique_visitors_14d": { "type": ["integer", "null"], "minimum": 0 },
+          "ci_pass_rate": { "type": ["number", "null"], "minimum": 0, "maximum": 1 },
+          "readme_word_count": { "type": "integer", "minimum": 0 },
+          "broken_links_count": { "type": "integer", "minimum": 0 },
+          "confounders": {
+            "type": "array",
+            "items": { "type": "string", "minLength": 1 }
+          }
+        }
+      }
+    }
+  }
+}

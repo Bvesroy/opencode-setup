@@ -1,0 +1,36 @@
+{
+  "schema": "bot-ui-lessons/v1",
+  "basedOn": {
+    "date": "2026-12-04",
+    "skill": "0.1.0",
+    "botApi": "10.5",
+    "scope": "skill"
+  },
+  "items": [
+    {
+      "id": "L-28264cc5",
+      "rule": "Before saying a bot can be reached, call getMe and getWebhookInfo: getMe proves the token is alive, getWebhookInfo proves no webhook and no second poller already owns the updates.",
+      "trigger": [
+        "agent-bot",
+        "access",
+        "audit"
+      ],
+      "why": "A bare token check passes while a 409 Conflict waits behind it; the agent then thinks it is listening and is not.",
+      "api": [
+        "getMe",
+        "getWebhookInfo"
+      ],
+      "evidence": "real-bot-api",
+      "confidence": 0.95,
+      "hits": 0,
+      "helped": 0,
+      "hurt": 0,
+      "status": "active",
+      "reason": null,
+      "sources": [],
+      "firstSeen": "2026-12-04T09:07:58Z",
+      "lastSeen": "2026-12-04T09:07:58Z",
+      "catalogVersion": "10.5"
+    }
+  ]
+}

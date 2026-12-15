@@ -1,0 +1,14 @@
+cff-version: 1.2.0
+message: "If you use {{PROJECT_NAME}} in your work, please cite it using the metadata below."
+title: "{{PROJECT_NAME}}"
+version: "{{VERSION}}"
+date-released: "{{RELEASE_DATE}}"
+url: "{{REPO_URL}}"
+repository-code: "{{REPO_URL}}"
+license: "{{LICENSE_SPDX}}"
+authors:
+  - name: "{{AUTHOR_NAME}}"
+abstract: "{{ONE_LINE_DESCRIPTION}}"
+keywords:
+  - "{{KEYWORD_1}}"
+  - "{{KEYWORD_2}}"

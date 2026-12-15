@@ -1,0 +1,10 @@
+# Learning-loop eval cases: one JSON object per line.
+# {"text": the task, "tags": [signals], "expect": the lesson id recall must surface in its top k}
+# `tgui.py learn eval` measures hit@k over these and fails below --threshold.
+# Add a case whenever a lesson was missed in a real activation; remove one only when its lesson is retired.
+{"text": "can you access the bot", "tags": ["agent-bot", "access", "live"], "expect": "L-28264cc5"}
+{"text": "start a second poller to listen for updates", "tags": ["agent-bot", "live", "webhook"], "expect": "L-4a4d0e14"}
+{"text": "the button spinner never stops after a press", "tags": ["callbacks", "keyboard"], "expect": "L-378abcc8"}
+{"text": "the old reply keyboard is still under the menu", "tags": ["keyboard", "navigation"], "expect": "L-22c5a168"}
+{"text": "the command menu lists something the bot does not handle", "tags": ["commands", "audit"], "expect": "L-c2e70e79"}
+{"text": "anyone can drive this bot and spend its credits", "tags": ["security", "audit", "agent-bot"], "expect": "L-7c8aa6f6"}

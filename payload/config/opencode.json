@@ -1,0 +1,48 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "model": "opencode/muse-ember-1.1-free",
+  "mcp": {
+    "treg": {
+      "type": "remote",
+      "url": "https://treg.to/mcp/",
+      "enabled": true,
+      "headers": {
+        "Authorization": "Bearer {env:TREG_API_KEY}"
+      }
+    },
+    "servers": {
+      "freecad": {
+        "type": "local",
+        "command": [
+          "freecad-mcp",
+          "--only-text-feedback"
+        ],
+        "environment": {
+          "PATH": "__HOME__/Developer/EngineeringCAD/bin:/opt/homebrew/bin:/usr/bin:/bin:/usr/sbin:/sbin"
+        },
+        "enabled": false
+      },
+      "drafting": {
+        "type": "local",
+        "command": [
+          "python",
+          "-m",
+          "cadkit.server"
+        ],
+        "environment": {
+          "PYTHONPATH": "__HOME__/Developer/EngineeringCAD",
+          "ECAD_WORKSPACE": "__HOME__/Developer/EngineeringCAD"
+        },
+        "enabled": false
+      }
+    },
+    "solidcraft": {
+      "command": [
+        "solidcraft-cli",
+        "mcp"
+      ],
+      "enabled": false,
+      "type": "local"
+    }
+  }
+}

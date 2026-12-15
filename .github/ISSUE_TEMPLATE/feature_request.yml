@@ -1,0 +1,16 @@
+name: Feature request
+description: Installer improvement or platform support gap
+labels: [enhancement]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: Proposed change
+      description: What should the installer/sanitizer do differently?
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Why
+      description: Which platform or setup step does this unblock?

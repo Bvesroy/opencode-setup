@@ -1,0 +1,76 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://gitsy.dev/schemas/tool-discoveries.schema.json",
+  "title": "Gitsy OSS Tool Discoveries Catalogue",
+  "description": "Curated Level 2 catalogue of open-source ecosystem tools evaluated for Gitsy workflows.",
+  "type": "object",
+  "required": ["schema_version", "updated_at", "tools"],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+    },
+    "updated_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "tools": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "official_repo",
+          "license",
+          "purpose",
+          "category",
+          "maintenance_status",
+          "security_notes",
+          "integration_status",
+          "reason"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+          "name": { "type": "string", "minLength": 1 },
+          "official_repo": {
+            "type": "string",
+            "format": "uri",
+            "pattern": "^https://github\\.com/"
+          },
+          "license": { "type": "string", "minLength": 1 },
+          "purpose": { "type": "string", "minLength": 1 },
+          "category": {
+            "type": "string",
+            "enum": [
+              "secret-scanning",
+              "vulnerability-scanning",
+              "linting",
+              "link-checking",
+              "visual-capture",
+              "sbom",
+              "ci-validation"
+            ]
+          },
+          "maintenance_status": {
+            "type": "string",
+            "enum": ["active", "maintained", "slow", "archived", "unknown"]
+          },
+          "security_notes": { "type": "string", "minLength": 1 },
+          "integration_status": {
+            "type": "string",
+            "enum": [
+              "integrated",
+              "recommended-optional",
+              "evaluated-deferred",
+              "rejected"
+            ]
+          },
+          "reason": { "type": "string", "minLength": 1 }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,154 @@
+{
+  "schema": "bot-ui-lessons/v1",
+  "basedOn": {
+    "date": "2026-12-04",
+    "skill": "0.1.0",
+    "botApi": "10.5",
+    "scope": "skill"
+  },
+  "items": [
+    {
+      "id": "L-28264cc5",
+      "rule": "Before saying a bot can be reached, call getMe and getWebhookInfo: getMe proves the token is alive, getWebhookInfo proves no webhook and no second poller already owns the updates.",
+      "trigger": [
+        "agent-bot",
+        "access",
+        "audit"
+      ],
+      "why": "A bare token check passes while a 409 Conflict waits behind it; the agent then thinks it is listening and is not.",
+      "api": [
+        "getMe",
+        "getWebhookInfo"
+      ],
+      "evidence": "real-bot-api",
+      "confidence": 0.95,
+      "hits": 0,
+      "helped": 0,
+      "hurt": 0,
+      "status": "active",
+      "reason": null,
+      "sources": [],
+      "firstSeen": "2026-12-04T09:07:58Z",
+      "lastSeen": "2026-12-04T09:07:58Z",
+      "catalogVersion": "10.5"
+    },
+    {
+      "id": "L-4a4d0e14",
+      "rule": "Two long pollers on one token answer 409 Conflict: the agent's bridge listens only while the project's own bot process is stopped, or it takes the webhook route instead.",
+      "trigger": [
+        "agent-bot",
+        "live",
+        "webhook"
+      ],
+      "why": "Polling in parallel with the running bot flaps updates between the two processes and can drop callbacks.",
+      "api": [],
+      "evidence": "real-bot-api",
+      "confidence": 0.9,
+      "hits": 0,
+      "helped": 0,
+      "hurt": 0,
+      "status": "active",
+      "reason": null,
+      "sources": [],
+      "firstSeen": "2026-12-04T09:07:58Z",
+      "lastSeen": "2026-12-04T09:07:58Z",
+      "catalogVersion": "10.5"
+    },
+    {
+      "id": "L-378abcc8",
+      "rule": "Answer the callback query before editing the message: answerCallbackQuery first, then editMessageText, or the client spinner never stops and the tap reads as broken.",
+      "trigger": [
+        "callbacks",
+        "keyboard",
+        "audit"
+      ],
+      "why": "Telegram clears the loading state only on answerCallbackQuery; an edit alone leaves the button spinning until timeout.",
+      "api": [
+        "answerCallbackQuery",
+        "editMessageText"
+      ],
+      "evidence": "offline-contract",
+      "confidence": 0.85,
+      "hits": 0,
+      "helped": 0,
+      "hurt": 0,
+      "status": "active",
+      "reason": null,
+      "sources": [],
+      "firstSeen": "2026-12-04T09:07:59Z",
+      "lastSeen": "2026-12-04T09:07:59Z",
+      "catalogVersion": "10.5"
+    },
+    {
+      "id": "L-22c5a168",
+      "rule": "A reply keyboard is chat state, not message state: it stays until you send ReplyKeyboardRemove, and an inline keyboard on a later message does not dismiss it.",
+      "trigger": [
+        "keyboard",
+        "navigation",
+        "improve"
+      ],
+      "why": "Treating keyboards as per-message leaves a stale reply keyboard under flows that switched to inline buttons.",
+      "api": [
+        "ReplyKeyboardRemove"
+      ],
+      "evidence": "static",
+      "confidence": 0.7,
+      "hits": 0,
+      "helped": 0,
+      "hurt": 0,
+      "status": "active",
+      "reason": null,
+      "sources": [],
+      "firstSeen": "2026-12-04T09:07:59Z",
+      "lastSeen": "2026-12-04T09:07:59Z",
+      "catalogVersion": "10.5"
+    },
+    {
+      "id": "L-c2e70e79",
+      "rule": "Run commands audit after adding or renaming a handler: the command menu is a copy of the handlers, and a menu entry without a handler is a dead command for the reader.",
+      "trigger": [
+        "commands",
+        "audit",
+        "build"
+      ],
+      "why": "setMyCommands drifts from the code silently; the audit diffs both directions and reports the orphans.",
+      "api": [
+        "setMyCommands",
+        "BotCommand"
+      ],
+      "evidence": "offline-contract",
+      "confidence": 0.8,
+      "hits": 0,
+      "helped": 0,
+      "hurt": 0,
+      "status": "active",
+      "reason": null,
+      "sources": [],
+      "firstSeen": "2026-12-04T09:07:59Z",
+      "lastSeen": "2026-12-04T09:07:59Z",
+      "catalogVersion": "10.5"
+    },
+    {
+      "id": "L-7c8aa6f6",
+      "rule": "A bot that routes updates without checking from.id needs an operator allowlist before an agent drives it: any stranger can then spend its quota, its credits and its machine time.",
+      "trigger": [
+        "audit",
+        "security",
+        "agent-bot"
+      ],
+      "why": "Identity must be the numeric from.id against an allowlist; display names and usernames are free text and change hands.",
+      "api": [],
+      "evidence": "static",
+      "confidence": 0.75,
+      "hits": 0,
+      "helped": 0,
+      "hurt": 0,
+      "status": "active",
+      "reason": null,
+      "sources": [],
+      "firstSeen": "2026-12-04T09:07:59Z",
+      "lastSeen": "2026-12-04T09:07:59Z",
+      "catalogVersion": "10.5"
+    }
+  ]
+}

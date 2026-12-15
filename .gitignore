@@ -1,0 +1,12 @@
+node_modules/
+dist/
+.gitsy/
+*.bak
+*.bak-*
+*.pyc
+__pycache__/
+.DS_Store
+.env
+.env.*
+!.env.example
+payload/config/.env

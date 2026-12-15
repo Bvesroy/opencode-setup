@@ -1,0 +1,20 @@
+# Gemini CLI Custom Slash Command Adapter for Gitto
+# Install location: ~/.gemini/commands/gitto.toml or <project>/.gemini/commands/gitto.toml
+# Invoke via: /gitto <command> [project-location]
+
+description = "Unified Gitto 2.0.0 dispatcher for auditing, optimizing, branding, releasing, and publishing projects."
+
+prompt = """
+You are executing the Gitto 2.0.0 Unified Command Dispatcher (`/gitto`).
+
+Arguments provided by user: `{{args}}` (format: `<command> [project-location]`, where `<command>` is one of `run`, `audit`, `optimize`, `publish`, `release`, `analytics`, `learn`, `improve`, `status`, `verify`).
+Default projects root for bare project names: `__HOME__/Library/CloudStorage/GoogleDrive-YOUR_EMAIL/My Drive/Projects` (default to `.` if omitted).
+
+Locate the skill root directory (`~/.gemini/skills/gitto`, `~/.gemini/skills/gitsy`, `~/.agents/skills/gitto`, or `.agents/skills/gitto`) and read `SKILL.md` for full safety boundaries and truthfulness rules.
+
+Route the requested subcommand through `python3 -B "$SKILL_ROOT/scripts/run.py" gitto_cli.py <command> [--project <project>]`:
+- `status`, `learn`, `improve`: optional `--project <project>`
+- `run`, `audit`, `optimize`, `publish`, `release`, `analytics`, `verify`: pass `--project <project>`
+
+Respect G1 security blockers and user authorization rules before any remote publish or release action.
+"""

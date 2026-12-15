@@ -1,0 +1,78 @@
+{
+  "schema_version": "1.0.0",
+  "updated_at": "2026-12-14T19:15:00Z",
+  "patterns": [
+    {
+      "pattern_id": "pat-hero-above-the-fold",
+      "category": "presentation",
+      "title": "60-Second Above-the-Fold Clarity",
+      "rule": "Open README.md with: project name, one-sentence plain-language value proposition, verified badges only, and a real visual or 3-line quick-start command within the first screen.",
+      "applies_to": ["all"],
+      "evidence_level": "high",
+      "rationale": "Reduces reader drop-off by answering what the software does, who it is for, and how to run it without scrolling past marketing prose."
+    },
+    {
+      "pattern_id": "pat-verified-badges-only",
+      "category": "presentation",
+      "title": "Evidence-Backed Badges Only",
+      "rule": "Only render CI, license, release, or coverage badges when the backing workflow file, LICENSE file, published release tag, or coverage report actually exists and was verified.",
+      "applies_to": ["all"],
+      "evidence_level": "high",
+      "rationale": "Broken or fabricated badges immediately undermine technical credibility."
+    },
+    {
+      "pattern_id": "pat-honest-limitations",
+      "category": "presentation",
+      "title": "Explicit Limitations Section",
+      "rule": "Include a concise Limitations or Current Status section listing unverified platforms, pre-existing test failures, or missing features instead of smoothing over gaps.",
+      "applies_to": ["all"],
+      "evidence_level": "high",
+      "rationale": "Prevents wasted user debugging time and upholds the core truthfulness contract."
+    },
+    {
+      "pattern_id": "pat-zero-cliche-prose",
+      "category": "presentation",
+      "title": "Ban AI Marketing Cliches",
+      "rule": "Reject filler adjectives such as 'revolutionary', 'seamless', 'next-generation', 'delve', 'tapestry', or 'robust' in favor of concrete verbs, types, and measured behaviors.",
+      "applies_to": ["all"],
+      "evidence_level": "high",
+      "rationale": "Generic hype triggers reader skepticism; concrete technical facts build trust."
+    },
+    {
+      "pattern_id": "pat-discoverability-topics-and-about",
+      "category": "discoverability",
+      "title": "Aligned GitHub About Description and Topics",
+      "rule": "Set repository About description (< 160 chars, plain-language summary) and 5-10 accurate lowercase GitHub topics matching the primary language, domain, and project type.",
+      "applies_to": ["all"],
+      "evidence_level": "medium",
+      "rationale": "GitHub search and topic pages index the About line and topic tags directly."
+    },
+    {
+      "pattern_id": "pat-relative-asset-paths",
+      "category": "presentation",
+      "title": "Repository-Relative Visual Assets",
+      "rule": "Store generated SVG cards and verified screenshots under docs/assets/ and reference them with relative paths verified by link_check.py.",
+      "applies_to": ["all"],
+      "evidence_level": "high",
+      "rationale": "Relative paths render reliably across branches, forks, and offline clones without external CDN breakage."
+    },
+    {
+      "pattern_id": "pat-conventional-checksummed-releases",
+      "category": "discoverability",
+      "title": "Conventional Releases with SHA-256 Checksums",
+      "rule": "Tag releases with SemVer, generate release notes from verified git commits, and attach a SHA-256 checksums file for every built artifact.",
+      "applies_to": ["cli", "desktop-app", "library", "dev-tool"],
+      "evidence_level": "high",
+      "rationale": "Enables downstream package managers and security-conscious users to verify artifact integrity."
+    },
+    {
+      "pattern_id": "pat-surgical-gitignore",
+      "category": "security",
+      "title": "Surgical .gitignore Hardening",
+      "rule": "Add targeted ignore rules for .env*, private keys, build artifacts, and .gitsy/ scratch state without broad wildcards that hide legitimate source files.",
+      "applies_to": ["all"],
+      "evidence_level": "high",
+      "rationale": "Prevents accidental secret or build-cache commits while keeping repository tracking predictable."
+    }
+  ]
+}

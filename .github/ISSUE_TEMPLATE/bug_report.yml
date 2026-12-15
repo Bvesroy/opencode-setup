@@ -1,0 +1,28 @@
+name: Bug report
+description: Installer or payload problem on your platform
+labels: [bug]
+body:
+  - type: input
+    id: os
+    attributes:
+      label: Platform
+      description: "e.g. macOS 15 arm64, Ubuntu 24.04, Windows 11, Termux (Android version)"
+      placeholder: "macOS 15.2 arm64"
+    validations:
+      required: true
+  - type: input
+    id: ocversion
+    attributes:
+      label: "opencode --version (or 'not installed')"
+      placeholder: "opencode v2.x.x"
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: Exact command you ran and the error output. Redact any API keys - never paste a filled .env.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected

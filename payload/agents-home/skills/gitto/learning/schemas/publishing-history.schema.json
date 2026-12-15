@@ -1,0 +1,60 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://gitsy.dev/schemas/publishing-history.schema.json",
+  "title": "Gitsy Publishing History",
+  "description": "Level 1 append-only log of Gitsy audit, publishing, and release runs for a repository.",
+  "type": "object",
+  "required": ["schema_version", "runs"],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+    },
+    "runs": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "run_id",
+          "timestamp",
+          "gitsy_version",
+          "action",
+          "visibility",
+          "gates_passed",
+          "gates_failed"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "run_id": { "type": "string", "minLength": 1 },
+          "timestamp": { "type": "string", "format": "date-time" },
+          "gitsy_version": { "type": "string", "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$" },
+          "action": {
+            "type": "string",
+            "enum": ["audit", "initial-publish", "update", "release", "security-hardening"]
+          },
+          "visibility": {
+            "type": "string",
+            "enum": ["private", "public", "internal"]
+          },
+          "gates_passed": {
+            "type": "array",
+            "items": { "type": "string", "pattern": "^G([1-9]|1[0-9]|20)$" },
+            "uniqueItems": true
+          },
+          "gates_failed": {
+            "type": "array",
+            "items": { "type": "string", "pattern": "^G([1-9]|1[0-9]|20)$" },
+            "uniqueItems": true
+          },
+          "artifacts_generated": {
+            "type": "array",
+            "items": { "type": "string", "minLength": 1 }
+          },
+          "release_tag": { "type": ["string", "null"] },
+          "notes": { "type": "string" }
+        }
+      }
+    }
+  }
+}
